@@ -23,6 +23,14 @@ Public Sub OnUnifyPictures(ByVal control As IRibbonControl)
     Report UnifyPictures()
 End Sub
 
+Public Sub OnSpreadAcross(ByVal control As IRibbonControl)
+    Report SpreadPictures(False)
+End Sub
+
+Public Sub OnSpreadDown(ByVal control As IRibbonControl)
+    Report SpreadPictures(True)
+End Sub
+
 Public Sub OnCopyPlacement(ByVal control As IRibbonControl)
     Report CopyPlacement()
 End Sub

@@ -103,7 +103,7 @@ Private Sub FinishRow(ByRef pics() As Shape, ByRef rowOf() As Long, ByRef colOf(
     If last - first + 1 > colCount Then colCount = last - first + 1
 End Sub
 
-Private Sub SortShapes(ByRef pics() As Shape, ByVal first As Long, ByVal last As Long, ByVal byY As Boolean)
+Public Sub SortShapes(ByRef pics() As Shape, ByVal first As Long, ByVal last As Long, ByVal byY As Boolean)
     Dim i As Long, j As Long, cur As Shape
     For i = first + 1 To last
         Set cur = pics(i)

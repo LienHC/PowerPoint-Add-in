@@ -63,6 +63,14 @@ Icon 'unify' { param($g)
     $d = Pn $orange 1.6
     $g.DrawLine($d, 2.6, 2, 2.6, 30); $g.DrawLine($d, 2, 2.6, 30, 2.6)
 }
+Icon 'spreadh' { param($g)
+    foreach ($x in 5, 13, 21) { $p = Round $x 9 6 14 1; $g.FillPath((Br $sky), $p); $g.DrawPath((Pn $blue 1.6), $p) }
+    $d = Pn $orange 2; $g.DrawLine($d, 1.5, 4, 1.5, 28); $g.DrawLine($d, 30.5, 4, 30.5, 28)
+}
+Icon 'spreadv' { param($g)
+    foreach ($y in 5, 13, 21) { $p = Round 9 $y 14 6 1; $g.FillPath((Br $sky), $p); $g.DrawPath((Pn $blue 1.6), $p) }
+    $d = Pn $orange 2; $g.DrawLine($d, 4, 1.5, 28, 1.5); $g.DrawLine($d, 4, 30.5, 28, 30.5)
+}
 foreach ($v in @(@('frameblue', '#0070C0'), @('frameblack', '#000000'), @('framered', '#FF0000'))) {
     $script:edge = $v[1]
     Icon $v[0] { param($g)

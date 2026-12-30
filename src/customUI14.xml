@@ -25,6 +25,14 @@
                   screentip="統一大小並對齊"
                   supertip="選取多張圖片後按下，以第一張選取的大小為準，依目前位置排成整齊的列與欄。"
                   onAction="OnUnifyPictures"/>
+          <button id="btnSpreadAcross" label="水平均分" showLabel="false" image="spreadh" keytip="RH"
+                  screentip="水平均分"
+                  supertip="選取多張圖片後按下，由左到右排成一列，間距相同，大小依張數自動調整到剛好排滿頁面。"
+                  onAction="OnSpreadAcross"/>
+          <button id="btnSpreadDown" label="垂直均分" showLabel="false" image="spreadv" keytip="RJ"
+                  screentip="垂直均分"
+                  supertip="選取多張圖片後按下，由上到下排成一欄，間距相同，大小依張數自動調整到剛好排滿頁面。"
+                  onAction="OnSpreadDown"/>
           <button id="btnCopyPlacement" label="複製位置與大小" showLabel="false" image="copyplace" keytip="RC"
                   screentip="複製位置與大小"
                   supertip="記住選取物件的位置與大小，再到其他頁套用。"
@@ -37,10 +45,6 @@
                   screentip="統一裁切"
                   supertip="先裁好一張，再把它和其他圖一起選取後按下，其他圖會照同樣比例裁切。"
                   onAction="OnUnifyCrop"/>
-          <button id="btnDim" label="調暗／恢復圖片" showLabel="false" image="dim" keytip="RD"
-                  screentip="調暗／恢復圖片"
-                  supertip="把選取的圖片調暗，沒選就調暗整頁圖片。換上的新圖是正常亮度，還暗著的就是沒換到的。再按一次恢復原本亮度。"
-                  onAction="OnToggleDim"/>
           <separator id="sepText"/>
           <button id="btnBlueText" label="藍底白字" showLabel="false" image="blue" keytip="RB"
                   screentip="藍底白字"
@@ -50,6 +54,10 @@
                   screentip="紅底白字"
                   supertip="選取文字框後按下，套用紅底、白字，文字置中，上下留白相同。"
                   onAction="OnRedText"/>
+          <button id="btnDim" label="調暗／恢復圖片" showLabel="false" image="dim" keytip="RD"
+                  screentip="調暗／恢復圖片"
+                  supertip="把選取的圖片調暗，沒選就調暗整頁圖片。換上的新圖是正常亮度，還暗著的就是沒換到的。再按一次恢復原本亮度。"
+                  onAction="OnToggleDim"/>
           <separator id="sepFrame"/>
           <button id="btnBlueFrame" label="藍色外框" showLabel="false" image="frameblue" keytip="R1"
                   screentip="藍色外框"
