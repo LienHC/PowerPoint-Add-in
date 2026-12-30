@@ -10,22 +10,27 @@ Private Const GAP As Single = 10
 Private Const EDGE As Single = 24
 
 Public Function PickAndImport(ByVal onePerSlide As Boolean) As String
-    Dim dlg As Object, i As Long, joined As String
-
+    Dim files As String
     If Application.Presentations.Count = 0 Or Application.Windows.Count = 0 Then
         PickAndImport = "請先開啟一份簡報。": Exit Function
     End If
+    files = PickPictureFiles("選取要匯入的圖片（可一次選多張）")
+    If Len(files) > 0 Then PickAndImport = ImportPictures(files, onePerSlide)
+End Function
+
+' 傳回以 | 分隔的完整路徑；取消時是空字串
+Public Function PickPictureFiles(ByVal title As String) As String
+    Dim dlg As Object, i As Long
     Set dlg = Application.FileDialog(3)       ' msoFileDialogFilePicker
-    dlg.Title = "選取要匯入的圖片（可一次選多張）"
+    dlg.Title = title
     dlg.AllowMultiSelect = True
     dlg.Filters.Clear
     dlg.Filters.Add "圖片", "*.emf;*.wmf;*.png;*.jpg;*.jpeg;*.jpe;*.jfif;*.bmp;*.dib;*.gif;*.tif;*.tiff"
     If dlg.Show = 0 Then Exit Function
 
     For i = 1 To dlg.SelectedItems.Count
-        joined = joined & IIf(i > 1, "|", "") & dlg.SelectedItems(i)
+        PickPictureFiles = PickPictureFiles & IIf(i > 1, "|", "") & dlg.SelectedItems(i)
     Next
-    PickAndImport = ImportPictures(joined, onePerSlide)
 End Function
 
 ' fileList：以 | 分隔的完整路徑
@@ -47,7 +52,7 @@ Public Function ImportPictures(ByVal fileList As String, ByVal onePerSlide As Bo
             slideNo = sld.SlideIndex
             If firstSlide = 0 Then firstSlide = slideNo
         End If
-        Set pic = AddOne(sld, files(i))
+        Set pic = AddPictureFile(sld, files(i))
         If pic Is Nothing Then
             failed = failed & vbCrLf & Mid$(files(i), InStrRev(files(i), "\") + 1)
         Else
@@ -98,15 +103,18 @@ Private Function IsTitle(ByVal shp As Shape) As Boolean
     End Select
 End Function
 
-Private Function AddOne(ByVal sld As Slide, ByVal filePath As String) As Shape
+Public Function AddPictureFile(ByVal sld As Object, ByVal filePath As String) As Shape
     Dim guarded As Collection, pic As Shape
     Set guarded = GuardEmptyPlaceholders(sld)
     On Error Resume Next
     Set pic = sld.Shapes.AddPicture(filePath, msoFalse, msoTrue, 0, 0)
-    If Not pic Is Nothing Then pic.AlternativeText = Mid$(filePath, InStrRev(filePath, "\") + 1)
+    If Not pic Is Nothing Then
+        pic.AlternativeText = Mid$(filePath, InStrRev(filePath, "\") + 1)
+        pic.Tags.Add TAG_FILE, pic.AlternativeText      ' 之後批次換圖用
+    End If
     On Error GoTo 0
     ReleasePlaceholders guarded
-    Set AddOne = pic
+    Set AddPictureFile = pic
 End Function
 
 Private Sub ArrangeOnSlide(ByVal sld As Slide, ByVal pics As Collection)
@@ -142,7 +150,7 @@ Private Sub ArrangeOnSlide(ByVal sld As Slide, ByVal pics As Collection)
 End Sub
 
 ' 跟檔案總管一樣的順序：圖2 排在圖10 前面
-Private Sub SortNaturally(ByRef files() As String)
+Public Sub SortNaturally(ByRef files() As String)
     Dim i As Long, j As Long, cur As String
     For i = LBound(files) + 1 To UBound(files)
         cur = files(i)

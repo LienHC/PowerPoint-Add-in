@@ -4,7 +4,6 @@ Option Explicit
 ' 調暗圖片：把還沒更新的舊圖變暗，換上的新圖是正常亮度，還暗著的就是沒換到的
 ' 再按一次恢復原本亮度（原值記在圖片的標籤裡，存檔後重開也能恢復）
 
-Private Const TAG_NAME As String = "REPORTTOOLS_BRIGHTNESS"
 Private Const DIM_LEVEL As Single = 0.25   ' 0 全黑，0.5 原圖
 
 Public Function ToggleDim() As String
@@ -14,18 +13,18 @@ Public Function ToggleDim() As String
     If pics.Count = 0 Then ToggleDim = "這裡沒有可以調暗的圖片。": Exit Function
 
     For Each shp In pics
-        If Len(shp.Tags(TAG_NAME)) > 0 Then restoring = True
+        If Len(shp.Tags(TAG_BRIGHTNESS)) > 0 Then restoring = True
     Next
 
     Application.StartNewUndoEntry
     For Each shp In pics
         If restoring Then
-            If Len(shp.Tags(TAG_NAME)) > 0 Then
-                shp.PictureFormat.Brightness = Val(shp.Tags(TAG_NAME))
-                shp.Tags.Delete TAG_NAME
+            If Len(shp.Tags(TAG_BRIGHTNESS)) > 0 Then
+                shp.PictureFormat.Brightness = Val(shp.Tags(TAG_BRIGHTNESS))
+                shp.Tags.Delete TAG_BRIGHTNESS
             End If
         Else
-            shp.Tags.Add TAG_NAME, Trim$(Str$(shp.PictureFormat.Brightness))
+            shp.Tags.Add TAG_BRIGHTNESS, Trim$(Str$(shp.PictureFormat.Brightness))
             shp.PictureFormat.Brightness = DIM_LEVEL
         End If
     Next

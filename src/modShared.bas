@@ -10,6 +10,28 @@ Public Const TYPE_GRAPHIC As Long = 28      ' SVG，2016 的列舉沒有這個�
 
 Public Const PICTURE_EXTENSIONS As String = "|emf|wmf|png|jpg|jpeg|jpe|jfif|bmp|dib|gif|tif|tiff|"
 
+' 記在圖片標籤裡的資料
+Public Const TAG_BRIGHTNESS As String = "REPORTTOOLS_BRIGHTNESS"
+Public Const TAG_FILE As String = "REPORTTOOLS_FILE"
+
+Public Function IsPictureFile(ByVal filePath As String) As Boolean
+    Dim ext As String
+    If InStrRev(filePath, ".") = 0 Then Exit Function
+    ext = LCase$(Mid$(filePath, InStrRev(filePath, ".") + 1))
+    IsPictureFile = (InStr(PICTURE_EXTENSIONS, "|" & ext & "|") > 0)
+End Function
+
+' 訊息視窗放不下太長的清單，只列前面幾行（清單每行以換行開頭）
+Public Function FirstLines(ByVal list As String) As String
+    Const MAX_LINES As Long = 15
+    Dim parts() As String, i As Long
+    parts = Split(list, vbCrLf)
+    For i = 1 To UBound(parts)
+        If i > MAX_LINES Then FirstLines = FirstLines & vbCrLf & "……還有 " & (UBound(parts) - MAX_LINES) & " 項": Exit Function
+        FirstLines = FirstLines & vbCrLf & parts(i)
+    Next
+End Function
+
 Public Function IsPicture(ByVal shp As Shape) As Boolean
     Dim t As Long
     t = shp.Type

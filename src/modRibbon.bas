@@ -42,3 +42,27 @@ End Sub
 Public Sub OnToggleDim(ByVal control As IRibbonControl)
     Report ToggleDim()
 End Sub
+
+Public Sub OnPageNumbers(ByVal control As IRibbonControl)
+    Report AutoNumberPages()
+End Sub
+
+Public Sub OnUnifyFonts(ByVal control As IRibbonControl)
+    Report UnifyFonts()
+End Sub
+
+Public Sub OnBatchReplace(ByVal control As IRibbonControl)
+    Report PickFolderAndReplace()
+End Sub
+
+Public Sub OnRememberFiles(ByVal control As IRibbonControl)
+    Report PickAndRemember()
+End Sub
+
+Public Sub OnUnifyCrop(ByVal control As IRibbonControl)
+    Report UnifyCrop()
+End Sub
+
+Public Sub OnCheckDeck(ByVal control As IRibbonControl)
+    Report CheckDeck()
+End Sub

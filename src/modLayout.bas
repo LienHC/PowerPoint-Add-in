@@ -70,7 +70,7 @@ Public Function UnifyPictures() As String
 End Function
 
 ' 依垂直位置分列、每列由左到右編號；陣列會重新排序
-Private Sub GroupIntoRows(ByRef pics() As Shape, ByRef rowOf() As Long, ByRef colOf() As Long, _
+Public Sub GroupIntoRows(ByRef pics() As Shape, ByRef rowOf() As Long, ByRef colOf() As Long, _
                           ByRef rowCount As Long, ByRef colCount As Long)
     Dim n As Long, i As Long, startAt As Long, rowY As Single, limitY As Single
     n = UBound(pics)

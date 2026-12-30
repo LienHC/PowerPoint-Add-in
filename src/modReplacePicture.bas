@@ -129,13 +129,6 @@ Private Function ReadCopiedFile(ByRef fileCount As Long) As String
     CloseClipboard
 End Function
 
-Private Function IsPictureFile(ByVal filePath As String) As Boolean
-    Dim ext As String
-    If InStrRev(filePath, ".") = 0 Then Exit Function
-    ext = LCase$(Mid$(filePath, InStrRev(filePath, ".") + 1))
-    IsPictureFile = (InStr(PICTURE_EXTENSIONS, "|" & ext & "|") > 0)
-End Function
-
 ' ---------- 插入 ----------
 
 Private Function InsertFromClipboard(ByVal holder As Object, ByVal filePath As String) As Shape
@@ -181,7 +174,9 @@ End Function
 
 ' ---------- 取代 ----------
 
-Private Function SwapShapes(ByVal holder As Object, ByVal oldShape As Shape, ByVal newShape As Shape) As String
+' keepCrop：舊圖有裁切時，新圖照同樣比例裁切
+Public Function SwapShapes(ByVal holder As Object, ByVal oldShape As Shape, ByVal newShape As Shape, _
+                           Optional ByVal keepCrop As Boolean = False) As String
     Dim boxL As Single, boxT As Single, boxW As Single, boxH As Single
     Dim zPos As Long, oldName As String, guard As Long
     Dim effectPos As Collection
@@ -194,10 +189,12 @@ Private Function SwapShapes(ByVal holder As Object, ByVal oldShape As Shape, ByV
     oldName = oldShape.Name
 
     newShape.Rotation = 0
+    If keepCrop Then If IsCropped(oldShape) Then CopyCrop oldShape, newShape
     FitInBox newShape, boxL, boxT, boxW, boxH
     newShape.Rotation = oldShape.Rotation
 
     newShape.AlternativeText = oldShape.AlternativeText
+    If Len(oldShape.Tags(TAG_FILE)) > 0 Then newShape.Tags.Add TAG_FILE, oldShape.Tags(TAG_FILE)
     CopyClickActions oldShape, newShape
     Set effectPos = CopyAnimation(holder, oldShape, newShape)
 

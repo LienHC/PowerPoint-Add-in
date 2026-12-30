@@ -63,6 +63,32 @@ Icon 'unify' { param($g)
     $d = Pn $orange 1.6
     $g.DrawLine($d, 2.6, 2, 2.6, 30); $g.DrawLine($d, 2, 2.6, 30, 2.6)
 }
+Icon 'pageno' { param($g)
+    $p = Round 9 2 20 24 1.5; $g.FillPath((Br $sky), $p); $g.DrawPath((Pn $blue 1.8), $p)
+    $p = Round 3 6 20 24 1.5; $g.FillPath((Br $white), $p); $g.DrawPath((Pn $ink 1.8), $p)
+    $g.FillRectangle((Br $orange), 13.5, 21.5, 7, 6)
+}
+Icon 'fonts' { param($g)
+    foreach ($y in 5, 13, 21) { $g.DrawLine((Pn $blue 3.4), 4, $y, $(if ($y -eq 21) { 11 } else { 20 }), $y) }
+    $g.DrawLine((Pn $ink 3.2), 28.5, 7, 21, 18)
+    $g.FillPolygon((Br $orange), (Pts @(18, 17.5, 23.5, 21, 21.5, 26.5, 13.5, 28.5, 16, 24)))
+}
+Icon 'batch' { param($g)
+    $g.FillPolygon((Br '#F2B84B'), (Pts @(2, 6, 11, 6, 13.5, 9, 26, 9, 26, 25, 2, 25)))
+    Picture $g 12 14 18 14 $sky $blue $blue
+}
+Icon 'crop' { param($g)
+    $g.FillRectangle((Br $sky), 9, 9, 14, 14)
+    $d = Pn $ink 3; $d.StartCap = 'Flat'; $d.EndCap = 'Flat'
+    $g.DrawLines($d, (Pts @(8, 2, 8, 24, 30, 24))); $o = Pn $orange 3; $o.StartCap = 'Flat'; $o.EndCap = 'Flat'
+    $g.DrawLines($o, (Pts @(2, 8, 24, 8, 24, 30)))
+}
+Icon 'check' { param($g)
+    $p = Round 5 3 20 26 1.5; $g.FillPath((Br $white), $p); $g.DrawPath((Pn $ink 1.8), $p)
+    foreach ($y in 9, 14) { $g.DrawLine((Pn $grey 2), 9.5, $y, 20.5, $y) }
+    $g.FillEllipse((Br $green), 14, 14, 17, 17)
+    $g.DrawLines((Pn $white 2.6), (Pts @(18.3, 22.8, 21.4, 25.8, 26.8, 19.4)))
+}
 Icon 'copyplace' { param($g)
     $d = Pn $ink 1.6; $d.DashStyle = 'Dash'; $d.DashCap = 'Flat'
     $g.DrawRectangle($d, 4, 13, 18, 14); Handles $g 4 13 18 14

@@ -3,43 +3,66 @@
   <ribbon>
     <tabs>
       <tab idMso="TabHome">
-        <!-- 大按鈕會忽略 showLabel="false"，所以用不換行空白當標籤，名稱放在 screentip -->
+        <!-- 小圖示，三個一欄；label 不顯示，給輔助工具讀 -->
         <group id="grpReportTools" label="報告工具">
-          <button id="btnReplacePicture" label="&#160;" size="large" image="replace" keytip="RP"
+          <button id="btnReplacePicture" label="用複製的圖片取代" showLabel="false" image="replace" keytip="RP"
                   screentip="用複製的圖片取代"
                   supertip="先複製新圖片，再選取投影片上的舊圖，按下後會沿用舊圖的位置、圖層和動畫。"
                   onAction="OnReplacePicture"/>
-          <button id="btnDim" label="&#160;" size="large" image="dim" keytip="RD"
-                  screentip="調暗／恢復圖片"
-                  supertip="把選取的圖片調暗，沒選就調暗整頁圖片。換上的新圖是正常亮度，還暗著的就是沒換到的。再按一次恢復原本亮度。"
-                  onAction="OnToggleDim"/>
-          <separator id="sepLayout"/>
-          <menu id="mnuImport" label="&#160;" size="large" image="import" keytip="RI"
+          <menu id="mnuBatch" label="整份批次換圖" showLabel="false" image="batch" keytip="RG"
+                screentip="整份批次換圖"
+                supertip="選一個資料夾，整份簡報的圖依檔名換成新版，位置、圖層、動畫和裁切都沿用。用「批次匯入圖片」放進來的圖會自動記住檔名。" itemSize="normal">
+            <button id="btnBatchReplace" label="選資料夾，整份換圖…" onAction="OnBatchReplace"/>
+            <button id="btnRememberFiles" label="記住圖片檔名（舊簡報第一次使用）…" onAction="OnRememberFiles"/>
+          </menu>
+          <menu id="mnuImport" label="批次匯入圖片" showLabel="false" image="import" keytip="RI"
                 screentip="批次匯入圖片" supertip="一次選多張圖片，依檔名順序排好。" itemSize="normal">
             <button id="btnImportGrid" label="排成格狀（一頁最多 12 張）" onAction="OnImportGrid"/>
             <button id="btnImportSingle" label="一頁一張" onAction="OnImportOnePerSlide"/>
           </menu>
-          <button id="btnUnify" label="&#160;" size="large" image="unify" keytip="RU"
+          <separator id="sepLayout"/>
+          <button id="btnUnify" label="統一大小並對齊" showLabel="false" image="unify" keytip="RU"
                   screentip="統一大小並對齊"
                   supertip="選取多張圖片後按下，以第一張選取的大小為準，依目前位置排成整齊的列與欄。"
                   onAction="OnUnifyPictures"/>
-          <button id="btnCopyPlacement" label="&#160;" size="large" image="copyplace" keytip="RC"
+          <button id="btnCopyPlacement" label="複製位置與大小" showLabel="false" image="copyplace" keytip="RC"
                   screentip="複製位置與大小"
                   supertip="記住選取物件的位置與大小，再到其他頁套用。"
                   onAction="OnCopyPlacement"/>
-          <button id="btnPastePlacement" label="&#160;" size="large" image="pasteplace" keytip="RV"
+          <button id="btnPastePlacement" label="貼上位置與大小" showLabel="false" image="pasteplace" keytip="RV"
                   screentip="貼上位置與大小"
                   supertip="把選取的物件放到剛才記住的位置與大小。"
                   onAction="OnPastePlacement"/>
+          <button id="btnCrop" label="統一裁切" showLabel="false" image="crop" keytip="RX"
+                  screentip="統一裁切"
+                  supertip="先裁好一張，再把它和其他圖一起選取後按下，其他圖會照同樣比例裁切。"
+                  onAction="OnUnifyCrop"/>
+          <button id="btnDim" label="調暗／恢復圖片" showLabel="false" image="dim" keytip="RD"
+                  screentip="調暗／恢復圖片"
+                  supertip="把選取的圖片調暗，沒選就調暗整頁圖片。換上的新圖是正常亮度，還暗著的就是沒換到的。再按一次恢復原本亮度。"
+                  onAction="OnToggleDim"/>
           <separator id="sepText"/>
-          <button id="btnBlueText" label="&#160;" size="large" image="blue" keytip="RB"
+          <button id="btnBlueText" label="藍底白字" showLabel="false" image="blue" keytip="RB"
                   screentip="藍底白字"
                   supertip="選取文字框後按下，套用深藍底、白字，文字置中，上下留白相同。"
                   onAction="OnBlueText"/>
-          <button id="btnRedText" label="&#160;" size="large" image="red" keytip="RR"
+          <button id="btnRedText" label="紅底白字" showLabel="false" image="red" keytip="RR"
                   screentip="紅底白字"
                   supertip="選取文字框後按下，套用紅底、白字，文字置中，上下留白相同。"
                   onAction="OnRedText"/>
+          <separator id="sepDeck"/>
+          <button id="btnPageNumbers" label="自動整理頁數" showLabel="false" image="pageno" keytip="RN"
+                  screentip="自動整理頁數"
+                  supertip="整份簡報的頁碼照實際順序重編，位置和樣式以第一個有頁碼的頁面為準。封面不加頁碼。"
+                  onAction="OnPageNumbers"/>
+          <button id="btnFonts" label="全部字型統一" showLabel="false" image="fonts" keytip="RF"
+                  screentip="全部字型統一"
+                  supertip="整份簡報的中文、英數各統一成一種字型，預設用最常出現的。想指定字型，先選取一個用了那個字型的文字框再按。"
+                  onAction="OnUnifyFonts"/>
+          <button id="btnCheck" label="交件前檢查" showLabel="false" image="check" keytip="RK"
+                  screentip="交件前檢查"
+                  supertip="列出哪幾頁有還暗著的圖、空白文字框、超出頁面的物件、隱藏的投影片或註解。只檢查，不修改。"
+                  onAction="OnCheckDeck"/>
         </group>
       </tab>
     </tabs>
