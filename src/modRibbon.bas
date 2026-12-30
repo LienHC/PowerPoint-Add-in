@@ -66,3 +66,15 @@ End Sub
 Public Sub OnCheckDeck(ByVal control As IRibbonControl)
     Report CheckDeck()
 End Sub
+
+Public Sub OnBlueFrame(ByVal control As IRibbonControl)
+    Report ApplyFrame("blue")
+End Sub
+
+Public Sub OnBlackFrame(ByVal control As IRibbonControl)
+    Report ApplyFrame("black")
+End Sub
+
+Public Sub OnRedFrame(ByVal control As IRibbonControl)
+    Report ApplyFrame("red")
+End Sub

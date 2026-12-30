@@ -193,6 +193,7 @@ Public Function SwapShapes(ByVal holder As Object, ByVal oldShape As Shape, ByVa
     FitInBox newShape, boxL, boxT, boxW, boxH
     newShape.Rotation = oldShape.Rotation
 
+    CopyFrame oldShape, newShape
     newShape.AlternativeText = oldShape.AlternativeText
     If Len(oldShape.Tags(TAG_FILE)) > 0 Then newShape.Tags.Add TAG_FILE, oldShape.Tags(TAG_FILE)
     CopyClickActions oldShape, newShape

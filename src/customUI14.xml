@@ -50,6 +50,19 @@
                   screentip="紅底白字"
                   supertip="選取文字框後按下，套用紅底、白字，文字置中，上下留白相同。"
                   onAction="OnRedText"/>
+          <separator id="sepFrame"/>
+          <button id="btnBlueFrame" label="藍色外框" showLabel="false" image="frameblue" keytip="R1"
+                  screentip="藍色外框"
+                  supertip="幫選取的圖片加上 3 點粗的藍色外框，可以一次選多張。再按一次移除。"
+                  onAction="OnBlueFrame"/>
+          <button id="btnBlackFrame" label="黑色外框" showLabel="false" image="frameblack" keytip="R2"
+                  screentip="黑色外框"
+                  supertip="幫選取的圖片加上 3 點粗的黑色外框，可以一次選多張。再按一次移除。"
+                  onAction="OnBlackFrame"/>
+          <button id="btnRedFrame" label="紅色外框" showLabel="false" image="framered" keytip="R3"
+                  screentip="紅色外框"
+                  supertip="幫選取的圖片加上 3 點粗的紅色外框，可以一次選多張。再按一次移除。"
+                  onAction="OnRedFrame"/>
           <separator id="sepDeck"/>
           <button id="btnPageNumbers" label="自動整理頁數" showLabel="false" image="pageno" keytip="RN"
                   screentip="自動整理頁數"

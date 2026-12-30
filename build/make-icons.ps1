@@ -63,6 +63,13 @@ Icon 'unify' { param($g)
     $d = Pn $orange 1.6
     $g.DrawLine($d, 2.6, 2, 2.6, 30); $g.DrawLine($d, 2, 2.6, 30, 2.6)
 }
+foreach ($v in @(@('frameblue', '#0070C0'), @('frameblack', '#000000'), @('framered', '#FF0000'))) {
+    $script:edge = $v[1]
+    Icon $v[0] { param($g)
+        Picture $g 6 9 20 14 $pale $grey $grey
+        $p = Pn $script:edge 4; $p.LineJoin = 'Miter'; $g.DrawRectangle($p, 3, 6, 26, 20)
+    }
+}
 Icon 'pageno' { param($g)
     $p = Round 9 2 20 24 1.5; $g.FillPath((Br $sky), $p); $g.DrawPath((Pn $blue 1.8), $p)
     $p = Round 3 6 20 24 1.5; $g.FillPath((Br $white), $p); $g.DrawPath((Pn $ink 1.8), $p)
