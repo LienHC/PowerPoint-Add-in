@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab idMso="TabHome">
+        <!-- 大按鈕會忽略 showLabel="false"，所以用不換行空白當標籤，名稱放在 screentip -->
+        <group id="grpReportTools" label="報告工具">
+          <button id="btnReplacePicture" label="&#160;" size="large" image="replace" keytip="RP"
+                  screentip="用複製的圖片取代"
+                  supertip="先複製新圖片，再選取投影片上的舊圖，按下後會沿用舊圖的位置、圖層和動畫。"
+                  onAction="OnReplacePicture"/>
+          <button id="btnDim" label="&#160;" size="large" image="dim" keytip="RD"
+                  screentip="調暗／恢復圖片"
+                  supertip="把選取的圖片調暗，沒選就調暗整頁圖片。換上的新圖是正常亮度，還暗著的就是沒換到的。再按一次恢復原本亮度。"
+                  onAction="OnToggleDim"/>
+          <separator id="sepLayout"/>
+          <menu id="mnuImport" label="&#160;" size="large" image="import" keytip="RI"
+                screentip="批次匯入圖片" supertip="一次選多張圖片，依檔名順序排好。" itemSize="normal">
+            <button id="btnImportGrid" label="排成格狀（一頁最多 12 張）" onAction="OnImportGrid"/>
+            <button id="btnImportSingle" label="一頁一張" onAction="OnImportOnePerSlide"/>
+          </menu>
+          <button id="btnUnify" label="&#160;" size="large" image="unify" keytip="RU"
+                  screentip="統一大小並對齊"
+                  supertip="選取多張圖片後按下，以第一張選取的大小為準，依目前位置排成整齊的列與欄。"
+                  onAction="OnUnifyPictures"/>
+          <button id="btnCopyPlacement" label="&#160;" size="large" image="copyplace" keytip="RC"
+                  screentip="複製位置與大小"
+                  supertip="記住選取物件的位置與大小，再到其他頁套用。"
+                  onAction="OnCopyPlacement"/>
+          <button id="btnPastePlacement" label="&#160;" size="large" image="pasteplace" keytip="RV"
+                  screentip="貼上位置與大小"
+                  supertip="把選取的物件放到剛才記住的位置與大小。"
+                  onAction="OnPastePlacement"/>
+          <separator id="sepText"/>
+          <button id="btnBlueText" label="&#160;" size="large" image="blue" keytip="RB"
+                  screentip="藍底白字"
+                  supertip="選取文字框後按下，套用深藍底、白字，文字置中，上下留白相同。"
+                  onAction="OnBlueText"/>
+          <button id="btnRedText" label="&#160;" size="large" image="red" keytip="RR"
+                  screentip="紅底白字"
+                  supertip="選取文字框後按下，套用紅底、白字，文字置中，上下留白相同。"
+                  onAction="OnRedText"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+  <contextMenus>
+    <contextMenu idMso="ContextMenuPicture">
+      <button id="ctxReplacePicture" label="用複製的圖片取代" image="replace" onAction="OnReplacePicture"/>
+      <button id="ctxDim" label="調暗／恢復圖片" image="dim" onAction="OnToggleDim"/>
+    </contextMenu>
+  </contextMenus>
+</customUI>

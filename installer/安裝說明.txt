@@ -1,0 +1,18 @@
+﻿PowerPoint 增益集 安裝說明
+
+需要 Windows 與 PowerPoint 2016 以上。安裝前請先關閉 PowerPoint，不需要系統管理員權限。
+請先把 ZIP 完整解壓縮，再從下面三種方式擇一。
+
+【方式一】執行檔
+  執行 PowerPoint-Add-in-Setup.exe。再執行一次可以更新或移除。
+
+【方式二】批次檔
+  執行 install.bat。移除用 uninstall.bat。
+
+【方式三】手動安裝（電腦會擋執行檔時使用）
+  1. 在 PowerPoint-Add-in.ppam 上按右鍵 → 內容 → 勾選「解除封鎖」→ 確定。沒有這個選項就跳過。
+  2. 在檔案總管的網址列輸入 %APPDATA%\Microsoft\AddIns，把 PowerPoint-Add-in.ppam 複製進去。
+  3. 開啟 PowerPoint，到「檔案 → 選項 → 增益集」，下方「管理」選「PowerPoint 增益集」，按「執行」。
+  4. 按「新增」，選剛才的檔案。出現巨集提示時選擇啟用，確認清單裡已打勾，再按「關閉」。
+
+安裝後開任何簡報，按鈕都在「常用」分頁最右邊的「報告工具」。滑鼠移到圖示上會顯示說明。
