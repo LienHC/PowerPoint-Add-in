@@ -4,7 +4,7 @@
     <tabs>
       <tab idMso="TabHome">
         <!-- 小圖示，三個一欄；label 不顯示，給輔助工具讀 -->
-        <group id="grpReportTools" label="報告工具">
+        <group id="grpReportTools" label="Report Tools">
           <button id="btnReplacePicture" label="用複製的圖片取代" showLabel="false" image="replace" keytip="RP"
                   screentip="用複製的圖片取代"
                   supertip="先複製新圖片，再選取投影片上的舊圖，按下後會沿用舊圖的位置、圖層和動畫。"

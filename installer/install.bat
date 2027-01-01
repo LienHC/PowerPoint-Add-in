@@ -33,5 +33,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo 安裝完成。請開啟 PowerPoint，在「常用」分頁最右邊找到「報告工具」。
+echo 安裝完成。請開啟 PowerPoint，在「常用」分頁最右邊找到「Report Tools」。
 pause

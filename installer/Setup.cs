@@ -9,8 +9,8 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("PowerPoint 增益集安裝程式")]
 [assembly: AssemblyProduct("PowerPoint-Add-in")]
-[assembly: AssemblyVersion("1.3.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.3.1.0")]
+[assembly: AssemblyFileVersion("1.3.1.0")]
 
 static class Setup
 {
@@ -65,7 +65,7 @@ static class Setup
             else
             {
                 Install();
-                MessageBox.Show("安裝完成。\n\n之後開啟任何簡報，都能在「常用」分頁最右邊找到「報告工具」。",
+                MessageBox.Show("安裝完成。\n\n之後開啟任何簡報，都能在「常用」分頁最右邊找到「Report Tools」。",
                     Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             return 0;

@@ -4,7 +4,7 @@ Option Explicit
 ' 功能區與右鍵選單的按鈕。各功能傳回要顯示的訊息，空字串代表不用提示
 
 Private Sub Report(ByVal msg As String)
-    If Len(msg) > 0 Then MsgBox msg, vbInformation, "報告工具"
+    If Len(msg) > 0 Then MsgBox msg, vbInformation, "Report Tools"
 End Sub
 
 Public Sub OnReplacePicture(ByVal control As IRibbonControl)
